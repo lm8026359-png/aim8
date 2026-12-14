@@ -4,15 +4,11 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
-      - name: sdk
-        run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          yes | sdkmanager "platforms;android-34" "build-tools;34.0.0" > /dev/null
       - name: gradle
         run: |
           wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
